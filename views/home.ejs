@@ -1,0 +1,54 @@
+<%- include('partials_header', { title: 'Login com Google', user }) %>
+
+<section class="card hero">
+  <div>
+    <h1>Login com Google</h1>
+    <p>
+      Exemplo de aplicação com OAuth, sessão e área protegida.
+    </p>
+
+    <% if (error === 'oauth_nao_configurado') { %>
+      <div class="alert">
+        O Google OAuth ainda não foi configurado. Preencha o arquivo <code>.env</code>.
+      </div>
+    <% } %>
+
+    <% if (error === 'acesso_negado') { %>
+      <div class="alert">
+        Não foi possível autenticar com o Google.
+      </div>
+    <% } %>
+
+    <% if (googleConfigured) { %>
+      <a class="btn" href="/auth/google">Entrar com Google</a>
+    <% } else { %>
+      <a class="btn disabled" href="#" aria-disabled="true">Configure o .env para entrar</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h2>Fluxo</h2>
+    <ol>
+      <li>Usuário clica em login com Google</li>
+      <li>Google autentica o usuário</li>
+      <li>O sistema cria a sessão</li>
+      <li>O usuário é salvo no banco em arquivo JSON</li>
+      <li>O usuário acessa a área protegida</li>
+    </ol>
+  </article>
+
+  <article class="card">
+    <h2>O que foi implementado</h2>
+    <ul>
+      <li>Login com Google via OAuth 2.0</li>
+      <li>Obtenção de dados básicos do usuário</li>
+      <li>Proteção de rota com sessão</li>
+      <li>Persistência do usuário em banco local JSON</li>
+      <li>Endpoint <code>/api/me</code> com os dados do usuário autenticado</li>
+    </ul>
+  </article>
+</section>
+
+<%- include('partials_footer') %>

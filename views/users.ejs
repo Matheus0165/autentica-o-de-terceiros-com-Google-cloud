@@ -1,0 +1,41 @@
+<%- include('partials_header', { title: 'Usuários', user }) %>
+
+<section class="card">
+  <h1>Usuários cadastrados</h1>
+  <p>Lista dos usuários salvos no arquivo local <code>data/users.json</code>.</p>
+
+  <% if (!users || users.length === 0) { %>
+    <div class="empty-state">
+      <p>Nenhum usuário foi salvo ainda.</p>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Primeiro acesso</th>
+            <th>Último login</th>
+            <th>Total de logins</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((item) => { %>
+            <tr>
+              <td><%= item.id %></td>
+              <td><%= item.name %></td>
+              <td><%= item.email %></td>
+              <td><%= item.createdAt ? new Date(item.createdAt).toLocaleString('pt-BR') : '-' %></td>
+              <td><%= item.lastLoginAt ? new Date(item.lastLoginAt).toLocaleString('pt-BR') : '-' %></td>
+              <td><%= item.loginCount || 0 %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials_footer') %>

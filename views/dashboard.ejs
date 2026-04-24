@@ -1,0 +1,48 @@
+<%- include('partials_header', { title: 'Área protegida', user }) %>
+
+<section class="card profile-card">
+  <div class="profile-head">
+    <img src="<%= user.picture %>" alt="Foto do usuário" class="avatar" />
+    <div>
+      <h1>Área protegida</h1>
+      <p>Você está autenticado com sucesso.</p>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <div>
+      <span class="label">ID do Google</span>
+      <strong><%= user.googleId %></strong>
+    </div>
+    <div>
+      <span class="label">Nome</span>
+      <strong><%= user.name %></strong>
+    </div>
+    <div>
+      <span class="label">Email</span>
+      <strong><%= user.email %></strong>
+    </div>
+    <div>
+      <span class="label">ID interno</span>
+      <strong><%= user.id %></strong>
+    </div>
+    <div>
+      <span class="label">Primeiro acesso</span>
+      <strong><%= new Date(user.createdAt).toLocaleString('pt-BR') %></strong>
+    </div>
+    <div>
+      <span class="label">Último login</span>
+      <strong><%= new Date(user.lastLoginAt).toLocaleString('pt-BR') %></strong>
+    </div>
+    <div>
+      <span class="label">Total de logins</span>
+      <strong><%= user.loginCount %></strong>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn secondary" href="/api/me">Ver JSON /api/me</a>
+  </div>
+</section>
+
+<%- include('partials_footer') %>
