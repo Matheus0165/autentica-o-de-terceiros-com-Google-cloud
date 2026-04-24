@@ -1,0 +1,54 @@
+<%- include('partials_header', { title: 'Meu Perfil', user }) %>
+
+<section class="card">
+  <h1>Dados do usuário</h1>
+  <p>Informações do usuário autenticado.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <th>Foto</th>
+          <td>
+            <img src="<%= user.picture %>" alt="Foto do usuário" class="avatar" />
+          </td>
+        </tr>
+        <tr>
+          <th>ID interno</th>
+          <td><%= user.id %></td>
+        </tr>
+        <tr>
+          <th>ID do Google</th>
+          <td><%= user.googleId %></td>
+        </tr>
+        <tr>
+          <th>Nome</th>
+          <td><%= user.name %></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td><%= user.email %></td>
+        </tr>
+        <tr>
+          <th>Primeiro acesso</th>
+          <td><%= user.createdAt ? new Date(user.createdAt).toLocaleString('pt-BR') : '-' %></td>
+        </tr>
+        <tr>
+          <th>Último login</th>
+          <td><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('pt-BR') : '-' %></td>
+        </tr>
+        <tr>
+          <th>Total de logins</th>
+          <td><%= user.loginCount || 0 %></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <a class="btn secondary" href="/dashboard">Voltar ao dashboard</a>
+
+  </div>
+</section>
+
+<%- include('partials_footer') %>

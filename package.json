@@ -4,7 +4,7 @@
   "description": "Exemplo de aplicação web com Google OAuth, sessão, área protegida e persistência de usuário em banco local JSON compatível com Node 25.",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server.js",
+    "dev": "nodemon --ignore data/** server.js",
     "start": "node server.js"
   },
   "dependencies": {

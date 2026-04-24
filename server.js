@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const session = require('express-session');
 const passport = require('passport');
+
 const configurePassport = require('./config/passport');
 const { ensureAuthenticated } = require('./middleware/auth');
 console.log('ensureAuthenticated =', ensureAuthenticated);
@@ -79,13 +80,21 @@ app.get('/auth/google/callback', (req, res, next) => {
 });
 
 app.get('/dashboard', ensureAuthenticated, (req, res) => {
+  console.log('Entrou na rota /dashboard');
+  console.log('req.user na /dashboard:', req.user);
   res.render('dashboard', { user: req.user });
 });
 
-
 app.get('/usuarios', ensureAuthenticated, (req, res) => {
   const users = listUsers();
+  console.log('Entrou na rota /usuarios');
+  console.log('req.user na /usuarios:', req.user);
+  console.log('users na /usuarios:', users);
   res.render('users', { user: req.user, users });
+});
+
+app.get('/me', ensureAuthenticated, (req, res) => {
+  res.render('me', { user: req.user });
 });
 
 app.get('/api/me', ensureAuthenticated, (req, res) => {
